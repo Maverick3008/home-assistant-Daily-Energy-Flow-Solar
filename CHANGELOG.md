@@ -2,6 +2,15 @@
 
 All notable changes to the Daily Energy Flow Solar integration are documented here.
 
+## [1.0.1]
+
+- Fixed long-term statistics for daily house consumption. The sensor reports
+  the start of its local counting day and waits for current daily readings
+  when source meters roll over at different times. This prevents a midnight
+  reset from being recorded as negative energy consumption.
+- Existing historical statistics are preserved. After a same-day upgrade from
+  1.0.0, the first reset marker is emitted for the next counting day.
+
 ## [1.0.0]
 
 First stable release. No functional or code changes compared to
