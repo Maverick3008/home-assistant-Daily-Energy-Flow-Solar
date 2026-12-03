@@ -12,7 +12,7 @@ entities registered by a Home Assistant custom integration.
 from __future__ import annotations
 
 import logging
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from homeassistant.core import HomeAssistant, State, callback, Event
@@ -132,6 +132,9 @@ class DailyEnergyFlowHub:
         self._grid_import_cost_today: float = 0.0
         self._tracked_day: date | None = None
 
+        self.house_last_reset: datetime | None = None
+        self._legacy_house_day: str | None = None
+
         # Computed values, exposed to sensor entities
         self.data: dict[str, Any] = {}
 
@@ -203,6 +206,9 @@ class DailyEnergyFlowHub:
             return
         self._last_grid_import_kwh = stored.get("last_grid_import_kwh")
         self._grid_import_cost_today = stored.get("grid_import_cost_today", 0.0)
+        # On an upgrade, adding a new reset marker mid-day would count the
+        # running total again. Keep the legacy cycle until the next reset.
+        self._legacy_house_day = stored.get("legacy_house_day", stored.get("tracked_day"))
         tracked_day = stored.get("tracked_day")
         if tracked_day:
             try:
@@ -215,6 +221,7 @@ class DailyEnergyFlowHub:
             {
                 "last_grid_import_kwh": self._last_grid_import_kwh,
                 "grid_import_cost_today": self._grid_import_cost_today,
+                "legacy_house_day": self._legacy_house_day,
                 "tracked_day": self._tracked_day.isoformat()
                 if self._tracked_day
                 else None,
@@ -260,6 +267,23 @@ class DailyEnergyFlowHub:
             return None
         unit = state.attributes.get("unit_of_measurement")
         return normalize_energy(value, unit)
+
+    def _house_inputs_ready(self, midnight: datetime) -> bool:
+        """Wait for configured daily meters before publishing the new cycle."""
+        for key in (
+            CONF_GRID_IMPORT_TODAY, CONF_GRID_EXPORT_TODAY, CONF_SOLAR_PRODUCTION_TODAY,
+            CONF_BATTERY_CHARGE_TODAY, CONF_BATTERY_DISCHARGE_TODAY,
+        ):
+            entity_id = self._conf(key)
+            if not entity_id:
+                continue
+            state = self.hass.states.get(entity_id)
+            if state is None or state.attributes.get("restored"):
+                return False
+            value = _to_float(state.state)
+            if value is None or (value != 0 and state.last_changed < midnight):
+                return False
+        return True
 
     def _read_power(self, key: str) -> float:
         entity_id = self._conf(key)
@@ -439,7 +463,10 @@ class DailyEnergyFlowHub:
 
         grid_import_today_for_cost = self._read_energy_or_none(CONF_GRID_IMPORT_TODAY)
         self._update_grid_import_cost(grid_import_today_for_cost, current_grid_price)
-        await self._async_save_cost_data()
+        midnight = dt_util.start_of_local_day()
+        house_ready = self._house_inputs_ready(midnight)
+        if house_ready and midnight.date().isoformat() != self._legacy_house_day:
+            self.house_last_reset = midnight
 
         if grid_import_today > 0:
             grid_import_average_price_today = (
@@ -462,7 +489,7 @@ class DailyEnergyFlowHub:
             ATTR_BATTERY_CHARGE_TODAY: battery_charge_today,
             ATTR_BATTERY_DISCHARGE_TODAY: battery_discharge_today,
             ATTR_PV_SELF_CONSUMPTION_TODAY: pv_self_consumption_today,
-            ATTR_HOUSE_CONSUMPTION_TODAY: house_consumption_today,
+            ATTR_HOUSE_CONSUMPTION_TODAY: house_consumption_today if house_ready else None,
             ATTR_AUTARKY_PERCENT: autarky_percent,
             ATTR_PV_SELF_CONSUMPTION_PERCENT: pv_self_consumption_percent,
             ATTR_CURRENT_GRID_PRICE: current_grid_price,
@@ -471,6 +498,7 @@ class DailyEnergyFlowHub:
         }
 
         async_dispatcher_send(self.hass, SIGNAL_UPDATE.format(entry_id=self.entry.entry_id))
+        await self._async_save_cost_data()
 
     # ------------------------------------------------------------------
     # Diagnostic attribute helpers, used by sensor.py
