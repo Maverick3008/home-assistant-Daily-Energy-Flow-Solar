@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any, Callable
 
 from homeassistant.components.sensor import (
@@ -300,6 +301,12 @@ class DailyEnergyFlowSensor(SensorEntity):
         if raw_value is None:
             return None
         return round(float(raw_value), self._hub.decimal_places)
+
+    @property
+    def last_reset(self) -> datetime | None:
+        if self.entity_description.value_key == ATTR_HOUSE_CONSUMPTION_TODAY:
+            return self._hub.house_last_reset
+        return None
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
