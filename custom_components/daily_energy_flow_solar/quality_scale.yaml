@@ -7,8 +7,8 @@ rules:
     status: exempt
     comment: Event-driven source state updates.
   brands:
-    status: todo
-    comment: Branding assets in the official brands repository remain to be verified.
+    status: done
+    comment: Local icon and logo bundled for Home Assistant 2026.3 and later.
   common-modules: done
   config-flow: done
   config-flow-test-coverage: done

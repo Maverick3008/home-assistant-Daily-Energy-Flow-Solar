@@ -1,3 +1,5 @@
+<img src="custom_components/daily_energy_flow_solar/brand/logo.png" width="128" alt="Daily Energy Flow Solar">
+
 # Daily Energy Flow Solar
 
 A Home Assistant custom integration that calculates daily energy flow
@@ -318,7 +320,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## Quality scale progress
 
-This custom integration uses the Home Assistant integration quality scale as a development checklist, not an official certification. See [quality_scale.yaml](custom_components/daily_energy_flow_solar/quality_scale.yaml). Automated regression tests run in GitHub Actions before release. CI verified 100% statement and branch coverage of config_flow.py (76 statements, 20 branches), including real Home Assistant config and options flow managers. Full integration coverage is not claimed. New source validation and duplicate prevention are pending CI verification; branding remains open.
+This custom integration uses the Home Assistant integration quality scale as a development checklist, not an official certification. See [quality_scale.yaml](custom_components/daily_energy_flow_solar/quality_scale.yaml). Automated regression tests run in GitHub Actions before release. The config flow tests cover source validation and duplicate prevention. Full integration coverage is not claimed. Home Assistant 2026.3 and later load the bundled icon and logo from the integration's `brand/` directory.
 
 ## Automation capabilities
 
