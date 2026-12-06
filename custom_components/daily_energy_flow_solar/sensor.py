@@ -11,7 +11,6 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     PERCENTAGE,
     UnitOfEnergy,
@@ -45,7 +44,10 @@ from .const import (
     MODEL,
     SIGNAL_UPDATE,
 )
+from . import DailyEnergyFlowConfigEntry
 from .hub import DailyEnergyFlowHub
+
+PARALLEL_UPDATES = 0
 
 CURRENCY_EUR = "EUR"
 PRICE_EUR_PER_KWH = "EUR/kWh"
@@ -247,11 +249,11 @@ ALL_SENSORS = POWER_SENSORS + ENERGY_SENSORS + PERCENT_SENSORS + COST_AND_PRICE_
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: ConfigEntry,
+    entry: DailyEnergyFlowConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Daily Energy Flow Solar sensors from a config entry."""
-    hub: DailyEnergyFlowHub = hass.data[DOMAIN][entry.entry_id]
+    hub = entry.runtime_data
 
     entities = [
         DailyEnergyFlowSensor(hub, entry, description) for description in ALL_SENSORS
@@ -269,7 +271,7 @@ class DailyEnergyFlowSensor(SensorEntity):
     def __init__(
         self,
         hub: DailyEnergyFlowHub,
-        entry: ConfigEntry,
+        entry: DailyEnergyFlowConfigEntry,
         description: DailyEnergyFlowEntityDescription,
     ) -> None:
         self._hub = hub
