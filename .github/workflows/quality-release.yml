@@ -55,11 +55,11 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish 1.0.6 after successful tests
+      - name: Publish 1.0.7 after successful tests
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(python -c 'import json; print(json.load(open("custom_components/daily_energy_flow_solar/manifest.json"))["version"])')
-          if [ "$version" != "1.0.6" ]; then exit 0; fi
-          if gh release view v1.0.6 >/dev/null 2>&1 || gh release view 1.0.6 >/dev/null 2>&1; then exit 0; fi
-          gh release create v1.0.6 --target "$GITHUB_SHA" --title "Daily Energy Flow Solar 1.0.6" --notes "Finite source validation and duplicate source prevention, with expanded config flow tests. Existing entity IDs and storage format are unchanged."
+          if [ "$version" != "1.0.7" ]; then exit 0; fi
+          if gh release view v1.0.7 >/dev/null 2>&1 || gh release view 1.0.7 >/dev/null 2>&1; then exit 0; fi
+          gh release create v1.0.7 --target "$GITHUB_SHA" --title "Daily Energy Flow Solar 1.0.7" --notes "Bundled square brand icon for Home Assistant 2026.3 and later, consistent in light and dark mode. Compatibility checks now gate publication."

@@ -2,6 +2,11 @@
 
 All notable changes to the Daily Energy Flow Solar integration are documented here.
 
+## [1.0.7]
+
+- Bundle the square Daily Energy Flow Solar icon for both themes in Home Assistant 2026.3 and later.
+- Require compatibility checks to pass before publication.
+
 ## [1.0.1]
 
 - Fixed long-term statistics for daily house consumption. The sensor reports

@@ -1,3 +1,5 @@
+<img src="docs/logo.png" width="128" alt="Daily Energy Flow Solar">
+
 # Daily Energy Flow Solar
 
 Eine Home-Assistant-Custom-Integration, die aus vorhandenen

@@ -1,4 +1,4 @@
-<img src="custom_components/daily_energy_flow_solar/brand/logo.png" width="128" alt="Daily Energy Flow Solar">
+<img src="docs/logo.png" width="128" alt="Daily Energy Flow Solar">
 
 # Daily Energy Flow Solar
 
@@ -320,7 +320,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## Quality scale progress
 
-This custom integration uses the Home Assistant integration quality scale as a development checklist, not an official certification. See [quality_scale.yaml](custom_components/daily_energy_flow_solar/quality_scale.yaml). Automated regression tests run in GitHub Actions before release. The config flow tests cover source validation and duplicate prevention. Full integration coverage is not claimed. Home Assistant 2026.3 and later load the bundled icon and logo from the integration's `brand/` directory.
+This custom integration uses the Home Assistant integration quality scale as a development checklist, not an official certification. See [quality_scale.yaml](custom_components/daily_energy_flow_solar/quality_scale.yaml). Automated regression tests run in GitHub Actions before release. The config flow tests cover source validation and duplicate prevention. Full integration coverage is not claimed. Home Assistant 2026.3 and later load the bundled square icon for both logo and icon views from the integration's `brand/` directory.
 
 ## Automation capabilities
 

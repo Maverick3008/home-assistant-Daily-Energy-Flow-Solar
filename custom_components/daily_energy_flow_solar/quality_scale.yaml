@@ -8,7 +8,7 @@ rules:
     comment: Event-driven source state updates.
   brands:
     status: done
-    comment: Local icon and logo bundled for Home Assistant 2026.3 and later.
+    comment: Square icon with native logo and dark mode fallback for Home Assistant 2026.3 and later.
   common-modules: done
   config-flow: done
   config-flow-test-coverage: done
