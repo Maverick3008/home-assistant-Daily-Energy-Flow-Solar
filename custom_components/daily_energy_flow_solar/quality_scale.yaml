@@ -3,16 +3,14 @@ rules:
   config-flow: done
   config-flow-test-coverage:
     status: todo
-    comment: Regression tests exist; full flow-manager coverage remains to be demonstrated.
+    comment: Flow-manager integration tests added; successful execution and complete coverage remain to be verified.
   runtime-data: done
   appropriate-polling: done
   has-entity-name: done
   unique-config-entry: done
   test-before-configure:
     done
-  test-before-setup:
-    status: todo
-    comment: Source readiness check implemented; pending CI verification.
+  test-before-setup: done
   entity-unique-id: done
   common-modules: done
   dependency-transparency: done
