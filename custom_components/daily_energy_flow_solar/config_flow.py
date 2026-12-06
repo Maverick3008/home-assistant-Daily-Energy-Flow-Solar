@@ -156,18 +156,14 @@ def _validate_units(
 
     for field in energy_fields:
         entity_id = user_input.get(field)
-        if not entity_id:
-            continue
-        state = hass.states.get(entity_id)
+        state = hass.states.get(entity_id) if entity_id else None
         unit = state.attributes.get("unit_of_measurement") if state else None
         if unit not in ENERGY_UNITS:
             errors[field] = "invalid_energy_unit"
 
     for field in power_fields:
         entity_id = user_input.get(field)
-        if not entity_id:
-            continue
-        state = hass.states.get(entity_id)
+        state = hass.states.get(entity_id) if entity_id else None
         unit = state.attributes.get("unit_of_measurement") if state else None
         if unit not in POWER_UNITS:
             errors[field] = "invalid_power_unit"
@@ -226,7 +222,7 @@ class DailyEnergyFlowOptionsFlow(config_entries.OptionsFlow):
             errors = _validate_units(self.hass, user_input)
             if not errors:
                 # Name cannot be changed here, keep the original one.
-                merged = {**current, **user_input}
+                merged = {**current, **user_input, CONF_NAME: self._config_entry.data[CONF_NAME]}
                 return self.async_create_entry(title="", data=merged)
 
         schema = _build_schema(current)
