@@ -1,5 +1,9 @@
 """Exercise the actual Home Assistant config and options flow managers."""
 from unittest.mock import AsyncMock, patch
+from pathlib import Path
+import shutil
+
+from homeassistant import loader
 
 import pytest
 from homeassistant import config_entries
@@ -10,7 +14,11 @@ DOMAIN = "daily_energy_flow_solar"
 pytestmark = pytest.mark.usefixtures("enable_custom_integrations")
 
 @pytest.fixture
-def source_data(hass):
+async def source_data(hass):
+    source = Path(__file__).resolve().parents[1] / 'custom_components' / DOMAIN
+    target = Path(hass.config.path('custom_components', DOMAIN))
+    await hass.async_add_executor_job(lambda: shutil.copytree(source, target, dirs_exist_ok=True))
+    hass.data.pop(loader.DATA_CUSTOM_COMPONENTS, None)
     data = {"name": "Solar", "price_source": "input_number.price",
             "price_unit": "EUR/kWh", "decimal_places": 2,
             "grid_power_inverted": False, "battery_power_inverted": False}
