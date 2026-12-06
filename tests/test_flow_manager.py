@@ -89,3 +89,40 @@ async def test_real_options_invalid_then_correct(hass, source_data):
     hass.states.async_set("input_number.price", "0.30")
     result = await hass.config_entries.options.async_configure(result["flow_id"], options)
     assert result["type"] == FlowResultType.CREATE_ENTRY
+
+
+@pytest.mark.parametrize("field", ["grid_import_today", "grid_power"])
+@pytest.mark.parametrize("value", ["unknown", "nan", "inf"])
+@pytest.mark.asyncio
+async def test_invalid_numeric_source(hass, source_data, field, value):
+    entity = source_data[field]
+    hass.states.async_set(entity, value, {"unit_of_measurement": "W" if field.endswith("_power") else "kWh"})
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], source_data)
+    assert result["errors"][field] == "invalid_source_value"
+
+@pytest.mark.asyncio
+async def test_duplicate_different_name(hass, source_data):
+    MockConfigEntry(domain=DOMAIN, unique_id=f"{DOMAIN}_other", data={**source_data, "name": "Other"}).add_to_hass(hass)
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], source_data)
+    assert result["type"] == FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+
+@pytest.mark.asyncio
+async def test_duplicate_options(hass, source_data):
+    MockConfigEntry(domain=DOMAIN, unique_id=f"{DOMAIN}_other", data={**source_data, "name": "Other"}).add_to_hass(hass)
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=f"{DOMAIN}_solar", data={**source_data, "grid_power": "sensor.other"})
+    entry.add_to_hass(hass)
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await hass.config_entries.options.async_configure(result["flow_id"], {k:v for k,v in source_data.items() if k != "name"})
+    assert result["errors"]["base"] == "duplicate_sources"
+
+@pytest.mark.asyncio
+async def test_distinct_sources(hass, source_data):
+    MockConfigEntry(domain=DOMAIN, unique_id=f"{DOMAIN}_other", data={**source_data, "grid_power": "sensor.other"}).add_to_hass(hass)
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    with patch("custom_components.daily_energy_flow_solar.async_setup_entry", new=AsyncMock(return_value=True)):
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], source_data)
+        await hass.async_block_till_done()
+    assert result["type"] == FlowResultType.CREATE_ENTRY

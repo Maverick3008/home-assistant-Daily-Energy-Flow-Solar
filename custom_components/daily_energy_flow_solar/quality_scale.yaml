@@ -11,7 +11,9 @@ rules:
     comment: Branding assets in the official brands repository remain to be verified.
   common-modules: done
   config-flow: done
-  config-flow-test-coverage: done
+  config-flow-test-coverage:
+    status: todo
+    comment: Previous version reached 100%; new branches pending CI.
   dependency-transparency: done
   docs-actions:
     status: exempt
@@ -25,17 +27,15 @@ rules:
   docs-high-level-description: done
   docs-installation-instructions: done
   docs-removal-instructions: done
-  entity-event-setup:
-    status: todo
-    comment: Verify entity subscription and removal lifecycle.
+  entity-event-setup: done
   entity-unique-id: done
   has-entity-name: done
   runtime-data: done
   test-before-configure:
     status: todo
-    comment: Units and price validated; verify finite numeric energy and power values during configuration.
+    comment: Finite source validation implemented; pending CI.
   test-before-setup: done
   unique-config-entry:
     status: todo
-    comment: Name-based uniqueness tested; identical source sets with different names need review.
+    comment: Source-set duplicate prevention implemented; pending CI.
   docs-configuration-parameters: done

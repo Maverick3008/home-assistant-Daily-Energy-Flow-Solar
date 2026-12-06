@@ -133,6 +133,32 @@ def _build_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
     )
 
 
+SOURCE_FIELDS = (
+    CONF_GRID_IMPORT_TODAY, CONF_GRID_EXPORT_TODAY, CONF_SOLAR_PRODUCTION_TODAY,
+    CONF_BATTERY_CHARGE_TODAY, CONF_BATTERY_DISCHARGE_TODAY,
+    CONF_SOLAR_PRODUCTION_POWER, CONF_GRID_POWER, CONF_BATTERY_POWER,
+    CONF_PRICE_SOURCE,
+)
+
+
+def _finite_state(state):
+    try:
+        return math.isfinite(float(state.state))
+    except (ValueError, TypeError):
+        return False
+
+
+def _duplicate_sources(hass, data, exclude_id=None):
+    signature = tuple(data.get(key) for key in SOURCE_FIELDS)
+    for entry in hass.config_entries.async_entries(DOMAIN):
+        if entry.entry_id == exclude_id:
+            continue
+        existing = {**entry.data, **entry.options}
+        if tuple(existing.get(key) for key in SOURCE_FIELDS) == signature:
+            return True
+    return False
+
+
 def _validate_units(
     hass: HomeAssistant, user_input: dict[str, Any]
 ) -> dict[str, str]:
@@ -161,6 +187,8 @@ def _validate_units(
         unit = state.attributes.get("unit_of_measurement") if state else None
         if unit not in ENERGY_UNITS:
             errors[field] = "invalid_energy_unit"
+        elif not _finite_state(state):
+            errors[field] = "invalid_source_value"
 
     for field in power_fields:
         entity_id = user_input.get(field)
@@ -168,6 +196,8 @@ def _validate_units(
         unit = state.attributes.get("unit_of_measurement") if state else None
         if unit not in POWER_UNITS:
             errors[field] = "invalid_power_unit"
+        elif not _finite_state(state):
+            errors[field] = "invalid_source_value"
 
     price_id = user_input.get(CONF_PRICE_SOURCE)
     price = hass.states.get(price_id) if price_id else None
@@ -199,6 +229,8 @@ class DailyEnergyFlowConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     f"{DOMAIN}_{user_input[CONF_NAME].lower().replace(' ', '_')}"
                 )
                 self._abort_if_unique_id_configured()
+                if _duplicate_sources(self.hass, user_input):
+                    return self.async_abort(reason="already_configured")
                 return self.async_create_entry(
                     title=user_input[CONF_NAME], data=user_input
                 )
@@ -234,7 +266,10 @@ class DailyEnergyFlowOptionsFlow(config_entries.OptionsFlow):
             if not errors:
                 # Name cannot be changed here, keep the original one.
                 merged = {**current, **user_input, CONF_NAME: self._config_entry.data[CONF_NAME]}
-                return self.async_create_entry(title="", data=merged)
+                if _duplicate_sources(self.hass, merged, self._config_entry.entry_id):
+                    errors["base"] = "duplicate_sources"
+                else:
+                    return self.async_create_entry(title="", data=merged)
 
         schema = _build_schema(current)
         # Remove the name field from the options form; it's fixed after setup.

@@ -9,7 +9,7 @@ Everything is implemented as real Home Assistant sensor entities
 provided by a custom integration. No YAML template sensors are used.
 
 - Domain: `daily_energy_flow_solar`
-- Version: `1.0.5`
+- Version: `1.0.6`
 - Config flow: yes (GUI only, German labels)
 - IoT class: `local_push`
 
@@ -127,7 +127,7 @@ toggle to flip it.
 All entities are validated when you save the form: energy fields must
 report Wh, kWh or MWh, and power fields must report W, kW or MW. If the
 unit doesn't match, you'll see a clear German error message and can
-correct your selection.
+correct your selection. All source values must be finite numbers. Identical source selections cannot be configured in multiple instances, even under different names.
 
 You can later change any of these values from **Settings → Devices &
 Services → Daily Energy Flow Solar → Configure**. Changing options
@@ -318,7 +318,7 @@ MIT — see [LICENSE](LICENSE).
 
 ## Quality scale progress
 
-This custom integration uses the Home Assistant integration quality scale as a development checklist, not an official certification. See [quality_scale.yaml](custom_components/daily_energy_flow_solar/quality_scale.yaml). Automated regression tests run in GitHub Actions before release. CI verified 100% statement and branch coverage of config_flow.py (76 statements, 20 branches), including real Home Assistant config and options flow managers. Full integration coverage is not claimed. Bronze self-assessment remains pending branding and source-identity review.
+This custom integration uses the Home Assistant integration quality scale as a development checklist, not an official certification. See [quality_scale.yaml](custom_components/daily_energy_flow_solar/quality_scale.yaml). Automated regression tests run in GitHub Actions before release. CI verified 100% statement and branch coverage of config_flow.py (76 statements, 20 branches), including real Home Assistant config and options flow managers. Full integration coverage is not claimed. New source validation and duplicate prevention are pending CI verification; branding remains open.
 
 ## Automation capabilities
 

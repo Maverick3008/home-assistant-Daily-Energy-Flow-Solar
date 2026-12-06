@@ -36,7 +36,7 @@ def inputs():
 def hass(inputs):
     hass = MagicMock()
     states = {
-        value: SimpleNamespace(attributes={"unit_of_measurement": "W" if key.endswith("_power") else "kWh"})
+        value: SimpleNamespace(state="1", attributes={"unit_of_measurement": "W" if key.endswith("_power") else "kWh"})
         for key, value in inputs.items()
         if isinstance(value, str) and value.startswith("sensor.")
     }
