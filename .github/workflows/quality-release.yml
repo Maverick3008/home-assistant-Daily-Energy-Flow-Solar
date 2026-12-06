@@ -1,0 +1,35 @@
+name: Tests and release
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install 'homeassistant==2025.12.0' pytest pytest-asyncio
+      - run: python -m compileall -q custom_components
+      - run: python -m pytest -q
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish 1.0.2 after successful tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python -c 'import json; print(json.load(open("custom_components/daily_energy_flow_solar/manifest.json"))["version"])')
+          if [ "$version" != "1.0.2" ]; then exit 0; fi
+          if gh release view v1.0.2 >/dev/null 2>&1 || gh release view 1.0.2 >/dev/null 2>&1; then exit 0; fi
+          gh release create v1.0.2 --target "$GITHUB_SHA" --title "Daily Energy Flow Solar 1.0.2" --notes "Typed config-entry runtime data, setup cleanup, explicit parallel updates and automated regression tests. Existing entity IDs and storage format are unchanged."
