@@ -1,24 +1,41 @@
 # Self-assessment; not an official Home Assistant certification.
 rules:
-  config-flow: done
-  config-flow-test-coverage:
-    status: todo
-    comment: Flow-manager integration tests added; successful execution and complete coverage remain to be verified.
-  runtime-data: done
-  appropriate-polling: done
-  has-entity-name: done
-  unique-config-entry: done
-  test-before-configure:
-    done
-  test-before-setup: done
-  entity-unique-id: done
-  common-modules: done
-  dependency-transparency: done
-  docs-installation-instructions: done
-  docs-configuration-parameters: done
-  docs-removal-instructions: done
-  docs-high-level-description: done
-  brands: todo
   action-setup:
     status: exempt
     comment: No custom service actions.
+  appropriate-polling:
+    status: exempt
+    comment: Event-driven source state updates.
+  brands:
+    status: todo
+    comment: Branding assets in the official brands repository remain to be verified.
+  common-modules: done
+  config-flow: done
+  config-flow-test-coverage: done
+  dependency-transparency: done
+  docs-actions:
+    status: exempt
+    comment: No custom actions.
+  docs-triggers:
+    status: exempt
+    comment: No custom triggers.
+  docs-conditions:
+    status: exempt
+    comment: No custom conditions.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  entity-event-setup:
+    status: todo
+    comment: Verify entity subscription and removal lifecycle.
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure:
+    status: todo
+    comment: Units and price validated; verify finite numeric energy and power values during configuration.
+  test-before-setup: done
+  unique-config-entry:
+    status: todo
+    comment: Name-based uniqueness tested; identical source sets with different names need review.
+  docs-configuration-parameters: done

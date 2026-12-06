@@ -9,9 +9,9 @@ Everything is implemented as real Home Assistant sensor entities
 provided by a custom integration. No YAML template sensors are used.
 
 - Domain: `daily_energy_flow_solar`
-- Version: `1.0.4`
+- Version: `1.0.5`
 - Config flow: yes (GUI only, German labels)
-- IoT class: `local_polling`
+- IoT class: `local_push`
 
 ## What this integration does
 
@@ -318,7 +318,11 @@ MIT — see [LICENSE](LICENSE).
 
 ## Quality scale progress
 
-This custom integration uses the Home Assistant integration quality scale as a development checklist, not an official certification. See [quality_scale.yaml](custom_components/daily_energy_flow_solar/quality_scale.yaml). Automated regression tests run in GitHub Actions before release. Full config-flow coverage and real Home Assistant lifecycle testing remain open.
+This custom integration uses the Home Assistant integration quality scale as a development checklist, not an official certification. See [quality_scale.yaml](custom_components/daily_energy_flow_solar/quality_scale.yaml). Automated regression tests run in GitHub Actions before release. CI verified 100% statement and branch coverage of config_flow.py (76 statements, 20 branches), including real Home Assistant config and options flow managers. Full integration coverage is not claimed. Bronze self-assessment remains pending branding and source-identity review.
+
+## Automation capabilities
+
+No custom service actions, triggers or conditions are registered. Use the standard Home Assistant state and numeric-state automation features with the generated sensors.
 
 ## Removal
 

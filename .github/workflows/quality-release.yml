@@ -34,11 +34,11 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish 1.0.4 after successful tests
+      - name: Publish 1.0.5 after successful tests
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(python -c 'import json; print(json.load(open("custom_components/daily_energy_flow_solar/manifest.json"))["version"])')
-          if [ "$version" != "1.0.4" ]; then exit 0; fi
-          if gh release view v1.0.4 >/dev/null 2>&1 || gh release view 1.0.4 >/dev/null 2>&1; then exit 0; fi
-          gh release create v1.0.4 --target "$GITHUB_SHA" --title "Daily Energy Flow Solar 1.0.4" --notes "Electricity price validation, removal documentation and startup source readiness checks with regression tests. Existing entity IDs and storage format are unchanged."
+          if [ "$version" != "1.0.5" ]; then exit 0; fi
+          if gh release view v1.0.5 >/dev/null 2>&1 || gh release view 1.0.5 >/dev/null 2>&1; then exit 0; fi
+          gh release create v1.0.5 --target "$GITHUB_SHA" --title "Daily Energy Flow Solar 1.0.5" --notes "Verified 100% config-flow statement and branch coverage, updated quality checklist and event-driven IoT classification. Existing entity IDs and storage format are unchanged."
