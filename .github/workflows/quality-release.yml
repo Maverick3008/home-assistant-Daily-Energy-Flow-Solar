@@ -41,7 +41,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install "homeassistant==${{ matrix.homeassistant }}" pytest pytest-asyncio
+      - if: matrix.homeassistant == '2025.11.3'
+        run: python -m pip install "homeassistant==${{ matrix.homeassistant }}" pytest pytest-asyncio 'aiodns==3.5.0' 'pycares==4.11.0'
+      - if: matrix.homeassistant != '2025.11.3'
+        run: python -m pip install "homeassistant==${{ matrix.homeassistant }}" pytest pytest-asyncio
       - run: python -m pip check
       - run: python -m pytest -q --ignore=tests/test_flow_manager.py -W 'error::DeprecationWarning:custom_components.daily_energy_flow_solar'
   release:
