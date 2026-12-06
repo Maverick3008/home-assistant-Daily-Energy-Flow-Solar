@@ -9,9 +9,10 @@ rules:
   has-entity-name: done
   unique-config-entry: done
   test-before-configure:
+    done
+  test-before-setup:
     status: todo
-    comment: Energy, power and price validation implemented; pending CI verification.
-  test-before-setup: todo
+    comment: Source readiness check implemented; pending CI verification.
   entity-unique-id: done
   common-modules: done
   dependency-transparency: done

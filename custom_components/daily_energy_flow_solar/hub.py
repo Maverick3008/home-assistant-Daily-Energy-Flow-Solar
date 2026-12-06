@@ -12,11 +12,13 @@ entities registered by a Home Assistant custom integration.
 from __future__ import annotations
 
 import logging
+import math
 from datetime import date, datetime, timedelta
 from typing import Any
 
 from homeassistant.core import HomeAssistant, State, callback, Event
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.event import (
     async_track_state_change_event,
     async_track_time_change,
@@ -169,8 +171,20 @@ class DailyEnergyFlowHub:
     # ------------------------------------------------------------------
     # Setup / teardown
     # ------------------------------------------------------------------
+    def _check_sources_ready(self) -> None:
+        """Delay initial setup until configured source states are numeric."""
+        missing = []
+        for entity_id in self._entity_ids():
+            state = self.hass.states.get(entity_id)
+            value = _to_float(state.state) if state is not None else None
+            if value is None or not math.isfinite(value) or state.attributes.get("restored"):
+                missing.append(entity_id)
+        if missing:
+            raise ConfigEntryNotReady("Waiting for source sensors: " + ", ".join(missing))
+
     async def async_setup(self) -> None:
         """Set up state listeners, restore persisted cost data."""
+        self._check_sources_ready()
         await self._async_restore_cost_data()
 
         entity_ids = self._entity_ids()

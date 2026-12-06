@@ -9,7 +9,7 @@ Everything is implemented as real Home Assistant sensor entities
 provided by a custom integration. No YAML template sensors are used.
 
 - Domain: `daily_energy_flow_solar`
-- Version: `1.0.3`
+- Version: `1.0.4`
 - Config flow: yes (GUI only, German labels)
 - IoT class: `local_polling`
 
@@ -323,3 +323,5 @@ This custom integration uses the Home Assistant integration quality scale as a d
 ## Removal
 
 To remove an instance, open Settings → Devices & Services → Daily Energy Flow Solar, select the instance menu and choose Delete. To uninstall the integration itself, remove it in HACS (or remove its custom_components folder for manual installations) and restart Home Assistant. Back up Home Assistant first. Removing an instance removes its active entities; historical recorder statistics may remain according to recorder retention and cleanup settings. Recreating an instance can produce different entity unique IDs and does not guarantee continuity of historical data. Do not delete recorder statistics if you want to retain them.
+
+At startup, configured sources must report finite numeric values. If a source is missing, restored, unknown or unavailable, Home Assistant retries setup automatically. Check the source entities if setup remains pending.

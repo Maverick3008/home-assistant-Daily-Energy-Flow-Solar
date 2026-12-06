@@ -75,3 +75,28 @@ async def test_failed_unload_keeps_hub(lifecycle):
     hass.config_entries.async_unload_platforms.return_value = False
     assert not await async_unload_entry(hass, entry)
     hub.async_unload.assert_not_awaited()
+
+
+@pytest.mark.parametrize("value", [None, "unknown", "unavailable", "nan", "inf"])
+def test_start_waits_for_source(value):
+    from homeassistant.exceptions import ConfigEntryNotReady
+    from custom_components.daily_energy_flow_solar.hub import DailyEnergyFlowHub
+    hass = MagicMock()
+    entry = MagicMock(entry_id="test", options={}, data={"grid_import_today": "sensor.grid"})
+    hub = DailyEnergyFlowHub(hass, entry)
+    hass.states.get.return_value = None if value is None else MagicMock(state=value, attributes={})
+    with pytest.raises(ConfigEntryNotReady, match="sensor.grid"):
+        hub._check_sources_ready()
+    hass.states.get.return_value = MagicMock(state="0", attributes={})
+    hub._check_sources_ready()
+
+
+def test_start_waits_for_restored_source():
+    from homeassistant.exceptions import ConfigEntryNotReady
+    from custom_components.daily_energy_flow_solar.hub import DailyEnergyFlowHub
+    hass = MagicMock()
+    entry = MagicMock(entry_id="test", options={}, data={"grid_import_today": "sensor.grid"})
+    hub = DailyEnergyFlowHub(hass, entry)
+    hass.states.get.return_value = MagicMock(state="5", attributes={"restored": True})
+    with pytest.raises(ConfigEntryNotReady):
+        hub._check_sources_ready()
