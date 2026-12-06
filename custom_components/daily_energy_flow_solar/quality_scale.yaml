@@ -1,0 +1,25 @@
+# Self-assessment; not an official Home Assistant certification.
+rules:
+  config-flow: done
+  config-flow-test-coverage:
+    status: todo
+    comment: Regression tests exist; full flow-manager coverage remains to be demonstrated.
+  runtime-data: done
+  appropriate-polling: done
+  has-entity-name: done
+  unique-config-entry: done
+  test-before-configure:
+    status: todo
+    comment: Energy and power units are validated; price source validation remains open.
+  test-before-setup: todo
+  entity-unique-id: done
+  common-modules: done
+  dependency-transparency: done
+  docs-installation-instructions: done
+  docs-configuration-parameters: done
+  docs-removal-instructions: todo
+  docs-high-level-description: done
+  brands: todo
+  action-setup:
+    status: exempt
+    comment: No custom service actions.

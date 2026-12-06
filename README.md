@@ -9,7 +9,7 @@ Everything is implemented as real Home Assistant sensor entities
 provided by a custom integration. No YAML template sensors are used.
 
 - Domain: `daily_energy_flow_solar`
-- Version: `1.0.2`
+- Version: `1.0.3`
 - Config flow: yes (GUI only, German labels)
 - IoT class: `local_polling`
 
@@ -315,3 +315,7 @@ discharged again.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Quality scale progress
+
+This custom integration uses the Home Assistant integration quality scale as a development checklist, not an official certification. See [quality_scale.yaml](custom_components/daily_energy_flow_solar/quality_scale.yaml). Automated regression tests run in GitHub Actions before release. Full config-flow coverage and real Home Assistant lifecycle testing remain open.
