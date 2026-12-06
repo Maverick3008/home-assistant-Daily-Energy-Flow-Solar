@@ -74,3 +74,18 @@ async def test_real_options(hass, source_data):
     assert result["type"] == FlowResultType.CREATE_ENTRY
     assert entry.options["name"] == "Solar"
     assert entry.options["decimal_places"] == 4
+
+
+@pytest.mark.asyncio
+async def test_real_options_invalid_then_correct(hass, source_data):
+    entry = MockConfigEntry(domain=DOMAIN, data=source_data, unique_id=f"{DOMAIN}_solar")
+    entry.add_to_hass(hass)
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    options = {k: v for k, v in source_data.items() if k != "name"}
+    hass.states.async_set("input_number.price", "unavailable")
+    result = await hass.config_entries.options.async_configure(result["flow_id"], options)
+    assert result["type"] == FlowResultType.FORM
+    assert result["errors"]["price_source"] == "invalid_price_source"
+    hass.states.async_set("input_number.price", "0.30")
+    result = await hass.config_entries.options.async_configure(result["flow_id"], options)
+    assert result["type"] == FlowResultType.CREATE_ENTRY
