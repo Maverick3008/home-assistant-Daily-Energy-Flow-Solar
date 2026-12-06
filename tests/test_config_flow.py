@@ -40,6 +40,7 @@ def hass(inputs):
         for key, value in inputs.items()
         if isinstance(value, str) and value.startswith("sensor.")
     }
+    states['input_number.price'] = SimpleNamespace(state='0.30', attributes={})
     hass.states.get.side_effect = states.get
     return hass
 
@@ -109,3 +110,19 @@ async def test_options(hass, inputs):
     saved = flow.async_create_entry.call_args.kwargs["data"]
     assert saved["name"] == "Solar"
     assert saved["decimal_places"] == 4
+
+
+@pytest.mark.parametrize("value", ["unknown", "unavailable", "nan", "inf"])
+def test_invalid_price(hass, inputs, value):
+    hass.states.get("input_number.price").state = value
+    assert _validate_units(hass, inputs)["price_source"] == "invalid_price_source"
+
+
+def test_invalid_price_unit(hass, inputs):
+    inputs["price_unit"] = "USD/kWh"
+    assert _validate_units(hass, inputs)["price_unit"] == "invalid_price_unit"
+
+
+def test_negative_price(hass, inputs):
+    hass.states.get("input_number.price").state = "-0.05"
+    assert _validate_units(hass, inputs) == {}

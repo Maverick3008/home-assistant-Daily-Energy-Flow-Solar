@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from typing import Any
+import math
 
 import voluptuous as vol
 
@@ -168,6 +169,16 @@ def _validate_units(
         if unit not in POWER_UNITS:
             errors[field] = "invalid_power_unit"
 
+    price_id = user_input.get(CONF_PRICE_SOURCE)
+    price = hass.states.get(price_id) if price_id else None
+    try:
+        valid_price = bool(price_id and price_id.split('.')[0] in PRICE_SOURCE_DOMAINS and price and math.isfinite(float(price.state)))
+    except (ValueError, TypeError):
+        valid_price = False
+    if not valid_price:
+        errors[CONF_PRICE_SOURCE] = "invalid_price_source"
+    if user_input.get(CONF_PRICE_UNIT) not in PRICE_UNITS:
+        errors[CONF_PRICE_UNIT] = "invalid_price_unit"
     return errors
 
 

@@ -24,7 +24,9 @@
     },
     "error": {
       "invalid_energy_unit": "Diese Entität muss ein Energie-Sensor mit Wh, kWh oder MWh sein.",
-      "invalid_power_unit": "Diese Entität muss ein Leistungs-Sensor mit W, kW oder MW sein."
+      "invalid_power_unit": "Diese Entität muss ein Leistungs-Sensor mit W, kW oder MW sein.",
+      "invalid_price_source": "Wähle einen verfügbaren Sensor oder Zahlenhelfer mit einem gültigen numerischen Strompreis.",
+      "invalid_price_unit": "Wähle €/kWh oder ct/kWh."
     },
     "abort": {
       "already_configured": "Diese Daily Energy Flow Solar Instanz ist bereits eingerichtet."
@@ -54,7 +56,9 @@
     },
     "error": {
       "invalid_energy_unit": "Diese Entität muss ein Energie-Sensor mit Wh, kWh oder MWh sein.",
-      "invalid_power_unit": "Diese Entität muss ein Leistungs-Sensor mit W, kW oder MW sein."
+      "invalid_power_unit": "Diese Entität muss ein Leistungs-Sensor mit W, kW oder MW sein.",
+      "invalid_price_source": "Wähle einen verfügbaren Sensor oder Zahlenhelfer mit einem gültigen numerischen Strompreis.",
+      "invalid_price_unit": "Wähle €/kWh oder ct/kWh."
     }
   },
   "selector": {

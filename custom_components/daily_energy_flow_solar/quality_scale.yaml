@@ -10,14 +10,14 @@ rules:
   unique-config-entry: done
   test-before-configure:
     status: todo
-    comment: Energy and power units are validated; price source validation remains open.
+    comment: Energy, power and price validation implemented; pending CI verification.
   test-before-setup: todo
   entity-unique-id: done
   common-modules: done
   dependency-transparency: done
   docs-installation-instructions: done
   docs-configuration-parameters: done
-  docs-removal-instructions: todo
+  docs-removal-instructions: done
   docs-high-level-description: done
   brands: todo
   action-setup:

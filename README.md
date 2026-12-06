@@ -319,3 +319,7 @@ MIT — see [LICENSE](LICENSE).
 ## Quality scale progress
 
 This custom integration uses the Home Assistant integration quality scale as a development checklist, not an official certification. See [quality_scale.yaml](custom_components/daily_energy_flow_solar/quality_scale.yaml). Automated regression tests run in GitHub Actions before release. Full config-flow coverage and real Home Assistant lifecycle testing remain open.
+
+## Removal
+
+To remove an instance, open Settings → Devices & Services → Daily Energy Flow Solar, select the instance menu and choose Delete. To uninstall the integration itself, remove it in HACS (or remove its custom_components folder for manual installations) and restart Home Assistant. Back up Home Assistant first. Removing an instance removes its active entities; historical recorder statistics may remain according to recorder retention and cleanup settings. Recreating an instance can produce different entity unique IDs and does not guarantee continuity of historical data. Do not delete recorder statistics if you want to retain them.
