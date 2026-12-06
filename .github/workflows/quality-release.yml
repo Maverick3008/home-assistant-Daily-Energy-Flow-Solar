@@ -49,7 +49,7 @@ jobs:
       - run: python -m pytest -q --ignore=tests/test_flow_manager.py -W 'error::DeprecationWarning:custom_components.daily_energy_flow_solar'
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [tests, flow-manager]
+    needs: [tests, flow-manager, compatibility]
     runs-on: ubuntu-latest
     permissions:
       contents: write
