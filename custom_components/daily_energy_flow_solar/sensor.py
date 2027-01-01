@@ -268,6 +268,17 @@ class DailyEnergyFlowSensor(SensorEntity):
     _attr_has_entity_name = True
     _attr_should_poll = False
 
+    # Keep live calculations visible without storing each new set of watt values.
+    _unrecorded_attributes = frozenset({
+        "solar_production_power_used_w",
+        "grid_import_power_used_w",
+        "grid_export_power_used_w",
+        "battery_charge_power_used_w",
+        "battery_discharge_power_used_w",
+        "calculated_house_consumption_power_w",
+        "calculated_pv_self_consumption_power_w",
+    })
+
     def __init__(
         self,
         hub: DailyEnergyFlowHub,

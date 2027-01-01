@@ -55,11 +55,11 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
-      - name: Publish 1.0.7 after successful tests
+      - name: Publish 1.0.8 after successful tests
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(python -c 'import json; print(json.load(open("custom_components/daily_energy_flow_solar/manifest.json"))["version"])')
-          if [ "$version" != "1.0.7" ]; then exit 0; fi
-          if gh release view v1.0.7 >/dev/null 2>&1 || gh release view 1.0.7 >/dev/null 2>&1; then exit 0; fi
-          gh release create v1.0.7 --target "$GITHUB_SHA" --title "Daily Energy Flow Solar 1.0.7" --notes "Bundled square brand icon for Home Assistant 2026.3 and later, consistent in light and dark mode. Compatibility checks now gate publication."
+          if [ "$version" != "1.0.8" ]; then exit 0; fi
+          if gh release view v1.0.8 >/dev/null 2>&1 || gh release view 1.0.8 >/dev/null 2>&1; then exit 0; fi
+          gh release create v1.0.8 --target "$GITHUB_SHA" --title "Daily Energy Flow Solar 1.0.8" --notes "Reduce Recorder storage for house consumption and PV self-consumption power. The seven changing watt attributes remain available live but no longer appear in new Recorder history. Sensor states, daily totals and cost attributes are unchanged."

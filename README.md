@@ -161,6 +161,12 @@ Selected sensors also expose diagnostic attributes explaining exactly
 how their value was calculated (`formula`, the raw inputs used, and a
 `battery_note`).
 
+From version 1.0.8, Recorder skips the changing watt inputs and calculated
+watt attributes on the house consumption and PV self-consumption power
+sensors. They remain available to live templates and dashboards. Recorder
+still stores the sensor states. Existing history expires on your normal
+retention schedule.
+
 ## Unit normalization
 
 **Energy:**

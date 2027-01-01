@@ -2,6 +2,10 @@
 
 All notable changes to the Daily Energy Flow Solar integration are documented here.
 
+## [1.0.8]
+
+- Reduce Recorder storage for house consumption and PV self-consumption power. The seven changing watt attributes remain available live but no longer appear in new Recorder history. Sensor states, daily totals and cost attributes are unchanged.
+
 ## [1.0.7]
 
 - Bundle the square Daily Energy Flow Solar icon for both themes in Home Assistant 2026.3 and later.
